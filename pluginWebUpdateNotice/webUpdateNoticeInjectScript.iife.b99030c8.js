@@ -13,7 +13,7 @@
         </a>
       </div>
     </div>`}v.innerHTML=y,document.querySelector(`.plugin-web-update-notice-anchor`).appendChild(v),h()}catch(e){console.error(`[pluginWebUpdateNotice] Failed to show notification`,e)}}return e.__checkUpdateSetup__=f,e})({});
-  window.__checkUpdateSetup__({"logVersion":true,"injectFileBase":"/images/"});
+  window.__checkUpdateSetup__({"logVersion":true,"injectFileBase":"/images_v2/"});
       ;const logFn = function Q(e,t){console.log(`version: %c${e}`,`color: #1677ff`),console.log(`release time: %c${new Date(t).toLocaleString()}`,`color: #1677ff`)}
-      ;logFn('9438620', 1798614659785)
+      ;logFn('5fddbe6', 1798614957270)
     
