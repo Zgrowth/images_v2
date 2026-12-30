@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import SettingsSyncFeedback from '@/components/settings-sync-feedback.vue'
+import UploadProcessingSettings from './components/upload-processing-settings.vue'
+</script>
+
+<template>
+  <div class="settings-page-container">
+    <SettingsSyncFeedback />
+    <UploadProcessingSettings />
+  </div>
+</template>
+
+<style lang="stylus">
+@import "picx-settings.styl"
+</style>
