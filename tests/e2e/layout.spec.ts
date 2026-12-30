@@ -40,7 +40,7 @@ test('375px 菜单支持键盘打开、Esc 关闭与焦点返回', async ({ page
 test('站点导航不包含外部链接及已移除的引导入口', async ({ page, picx }) => {
   await picx.open('/upload', { savedRepository: true })
   for (const route of ['/upload', '/management', '/settings', '/?jump=0']) {
-    await page.goto(`/images/#${route}`)
+    await page.goto(`/images_v2/#${route}`)
     await expect(page.getByRole('main')).toBeVisible()
     await expect(page.locator('a[href^="https://"], a[href^="http://"], a[target="_blank"]')).toHaveCount(0)
     await expect(page.getByRole('button', { name: '网站公告', exact: true })).toHaveCount(0)

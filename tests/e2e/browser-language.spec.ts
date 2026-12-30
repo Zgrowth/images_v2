@@ -21,7 +21,7 @@ for (const [browserLanguage, language, title] of [
       await page.addInitScript(() => {
         sessionStorage.setItem('PICX_IH_GLOBAL_SETTINGS', JSON.stringify({ theme: 'light' }))
       })
-      await page.goto('/images/#/?jump=0')
+      await page.goto('/images_v2/#/?jump=0')
       await expect(page.getByRole('main')).toBeVisible()
       await expect(page.locator('html')).toHaveAttribute('lang', language)
       await expect(page).toHaveTitle(`${title} | PicX`)

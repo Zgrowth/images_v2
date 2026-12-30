@@ -33,11 +33,11 @@ test('T042 原生 Chrome 200% 页面缩放保持表单、重排与底部操作',
         localStorage.setItem('PICX_IH_SETTINGS', JSON.stringify(settings))
       }, { config: createRepositoryFixture(), settings: createSettingsFixture() })
       const page = await context.newPage()
-      await page.goto(`${baseURL}/images/#/?jump=0`)
+      await page.goto(`${baseURL}/images_v2/#/?jump=0`)
       await expect(page.getByLabel('Password', { exact: true })).toBeVisible()
       dimensions.push(await page.evaluate(() => ({ width: innerWidth, scale: devicePixelRatio })))
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
-      await page.goto(`${baseURL}/images/#/settings`)
+      await page.goto(`${baseURL}/images_v2/#/settings`)
       await expect(page.getByRole('heading', { name: 'Links and sharing', exact: true })).toBeVisible()
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
       if (process.env.PICX_CAPTURE_TASK === 'T042') {

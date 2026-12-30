@@ -11,7 +11,7 @@ test('T043 五档宽度与低高度下主页面及关键操作完整', async ({ 
   for (const [width, height] of [[375, 812], [768, 1024], [1024, 900], [1280, 900], [1440, 1080], [375, 400]]) {
     await page.setViewportSize({ width, height })
     for (const route of ['/upload', '/management', '/settings', '/?jump=0']) {
-      await page.goto(`/images/#${route}`)
+      await page.goto(`/images_v2/#${route}`)
       await expect(page.getByRole('main')).toBeVisible()
       await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
       const footer = page.locator('.site-footer')

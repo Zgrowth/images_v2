@@ -228,7 +228,7 @@ export const test = base.extend<{ picx: PicxFixture }>({
           language: options.language ?? 'zh-CN',
           theme: options.theme ?? 'light',
         })
-        await page.goto(`/images/#${path}`)
+        await page.goto(`/images_v2/#${path}`)
       },
     })
 

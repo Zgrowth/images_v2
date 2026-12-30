@@ -32,7 +32,7 @@ for (const language of ['zh-CN', 'zh-TW', 'en'] as const) {
       if (process.env.PICX_CAPTURE_TASK === 'T042')
         await page.screenshot({ path: `docs/UI/evidence/p6/t042-${language}-${theme}-upload.png`, fullPage: true })
       for (const route of ['/settings', '/management', '/?jump=0']) {
-        await page.goto(`/images/#${route}`)
+        await page.goto(`/images_v2/#${route}`)
         await expect(page.getByRole('main')).toBeVisible()
         await expect(page.locator('html')).toHaveAttribute('lang', language)
         await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
@@ -40,7 +40,7 @@ for (const language of ['zh-CN', 'zh-TW', 'en'] as const) {
       await expect(page.getByLabel(messages.connection.repository_label, { exact: true })).toHaveValue('picx-images-hosting')
       await expect(page.getByRole('textbox', { name: messages.connection.password_label, exact: true })).toBeVisible()
       await openNavigation(page)
-      await page.goto('/images/#/settings')
+      await page.goto('/images_v2/#/settings')
       // 1440px 显示区在 200% 缩放下等效 720 CSS px。原生浏览器缩放另存手工证据。
       await page.setViewportSize({ width: 720, height: 540 })
       await expect(page.locator('.settings-grid').first()).toHaveCSS('grid-template-columns', '688px')

@@ -37,7 +37,7 @@ test('定向上传显式保存当前目录，根目录空态也保存根目标',
   await page.getByRole('menuitem', { name: '上传到当前目录', exact: true }).click()
   await expect(page).toHaveURL(/#\/upload$/)
   expect(await directorySnapshot(page)).toEqual({ viewDir: 'albums', selectedDir: 'albums', dirMode: 'repoDir' })
-  await page.goto('/images/#/management')
+  await page.goto('/images_v2/#/management')
   await page.locator('.tools-bar .directory-breadcrumbs').getByRole('button', { name: '/', exact: true }).click()
   await page.getByRole('button', { name: '上传到根目录', exact: true }).first().click()
   await expect(page).toHaveURL(/#\/upload$/)
