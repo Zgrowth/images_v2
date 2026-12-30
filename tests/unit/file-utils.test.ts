@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  formatFileBytes,
   getFilename,
   getFileSize,
   getFileSuffix,
@@ -36,5 +37,9 @@ describe('文件工具', () => {
   it('能够格式化文件大小', () => {
     expect(getFileSize(1024)).toBe(1)
     expect(getFileSize(1024 * 1024)).toBe(1024)
+    expect(formatFileBytes(512)).toBe('512 B')
+    expect(formatFileBytes(204800)).toBe('200 KB')
+    expect(formatFileBytes(1048576)).toBe('1 MB')
+    expect(formatFileBytes(4096000)).toBe('3.91 MB')
   })
 })
