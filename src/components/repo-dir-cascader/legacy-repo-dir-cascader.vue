@@ -39,7 +39,7 @@ function change(value: unknown) {
     :debounce="500"
     :props="cascaderProps"
     filterable
-    :placeholder="$t('config_page.placeholder_5')"
+    :placeholder="$t('upload_directory.select_placeholder')"
     :clearable="elClearable"
     @change="change"
   />

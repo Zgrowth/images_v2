@@ -145,7 +145,7 @@ onBeforeUnmount(() => {
         </ul>
       </section>
       <div v-if="!loading && !failed && !sortedImageList.length" class="management-empty">
-        <PicxIcon name="images" :size="48" />
+        <PicxIcon name="folder-open" :size="48" />
         <template v-if="query.trim() && !sortedDirList.length">
           <h2>{{ $t('management_page.workspace.noResults') }}</h2>
           <p>{{ $t('management_page.workspace.searchScope') }}</p>

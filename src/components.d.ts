@@ -11,7 +11,6 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
-    AuthorizationStatusBar: typeof import('./components/authorization-status-bar/authorization-status-bar.vue')['default']
     BrandLogo: typeof import('./components/brand-logo/brand-logo.vue')['default']
     CopyFallbackDialog: typeof import('./components/copy-fallback-dialog/copy-fallback-dialog.vue')['default']
     ElButton: typeof import('element-plus/es')['ElButton']
@@ -45,9 +44,7 @@ declare module 'vue' {
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
     SettingsSyncFeedback: typeof import('./components/settings-sync-feedback.vue')['default']
-    SiteCount: typeof import('./components/site-count/site-count.vue')['default']
     SiteFooter: typeof import('./components/site-footer/site-footer.vue')['default']
-    UserAvatar: typeof import('./components/user-avatar/user-avatar.vue')['default']
     UserAvatarV2: typeof import('./components/user-avatar-v2/user-avatar-v2.vue')['default']
   }
   export interface GlobalDirectives {

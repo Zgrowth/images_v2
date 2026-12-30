@@ -68,7 +68,7 @@ import { ContextmenuEnum } from '@/common/directive/types'
 import PicxIcon from '@/components/picx-icon/picx-icon.vue'
 import { invalidatePrivateMedia, loadPrivateMediaUrl } from '@/services/private-media'
 import { store } from '@/stores'
-import { mediaKind } from '@/utils/file-utils'
+import { formatFileBytes, mediaKind } from '@/utils/file-utils'
 
 const props = withDefaults(defineProps<{ imageObj: UploadedImageModel, selected: boolean, busy?: boolean, loading?: boolean, loadingText?: string, downloading?: boolean }>(), { busy: false })
 const emit = defineEmits<{ select: [selected: boolean], action: [action: ManagementMediaAction], availability: [available: boolean] }>()
@@ -83,7 +83,7 @@ const failed = ref(false)
 const retryKey = ref(0)
 const dimensions = ref<{ width: number, height: number } | null>(null)
 const showPreview = ref(false)
-const size = computed(() => Number.isFinite(props.imageObj.size) && props.imageObj.size > 0 ? `${Number((props.imageObj.size / 1024).toFixed(2))} KB` : '')
+const size = computed(() => Number.isFinite(props.imageObj.size) && props.imageObj.size > 0 ? formatFileBytes(props.imageObj.size) : '')
 const menu: ManagementMediaAction[] = ['property', 'rename', 'move', 'delete']
 watch(() => [props.imageObj.sha, props.imageObj.name], async () => {
   failed.value = false

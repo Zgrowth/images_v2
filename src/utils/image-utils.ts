@@ -53,7 +53,7 @@ export const createUploadImageObject = (): UploadImageModel => {
 }
 
 /**
- * 生成一个图床管理中的文件对象（图片或视频）
+ * 生成一个文件管理中的文件对象（图片或视频）
  * @param item
  * @param selectedDir
  * @param type 文件类型，默认图片

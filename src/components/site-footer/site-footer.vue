@@ -7,6 +7,7 @@ import BrandLogo from '@/components/brand-logo/brand-logo.vue'
     <div class="footer-content">
       <div class="footer-brand">
         <BrandLogo />
+        <span class="footer-product">{{ $t('header.product') }}</span>
       </div>
     </div>
   </footer>
@@ -28,6 +29,18 @@ import BrandLogo from '@/components/brand-logo/brand-logo.vue'
     max-width var(--picx-content-max-width)
     margin 0 auto
     padding 24px 0
+  }
+
+  .footer-brand {
+    display flex
+    align-items center
+    gap 12px
+  }
+
+  .footer-product {
+    color var(--picx-color-text-muted)
+    font-size 14px
+    white-space nowrap
   }
 
   @media (max-width $picx-mobile-breakpoint) {

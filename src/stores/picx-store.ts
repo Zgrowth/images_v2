@@ -725,7 +725,7 @@ export const usePicxStore = defineStore('picx', {
       this.DIR_IMAGE_LIST_PERSIST()
     },
 
-    // 图床管理 - 重命名目录（同步更新子孙目录 dirPath、图片 dir/path 及用户配置里的目录引用）
+    // 文件管理 - 重命名目录（同步更新子孙目录 dirPath、图片 dir/path 及用户配置里的目录引用）
     DIR_IMAGE_LIST_RENAME_DIR({
       oldDirPath,
       newDirName,
@@ -790,7 +790,7 @@ export const usePicxStore = defineStore('picx', {
       this.DIR_IMAGE_LIST_PERSIST()
     },
 
-    // 图床管理 - 删除目录（含用户配置里的目录引用清理与视图目录回退）
+    // 文件管理 - 删除目录（含用户配置里的目录引用清理与视图目录回退）
     DIR_IMAGE_LIST_REMOVE_DIR_TREE(directoryPath: string) {
       if (directoryPath === '/') {
         return
@@ -821,7 +821,7 @@ export const usePicxStore = defineStore('picx', {
       }
     },
 
-    // 图床管理 - 移动图片到其他目录
+    // 文件管理 - 移动图片到其他目录
     DIR_IMAGE_LIST_MOVE_IMAGE({ img, newDir }: { img: UploadedImageModel, newDir: string }) {
       if (!img || img.dir === newDir) {
         return

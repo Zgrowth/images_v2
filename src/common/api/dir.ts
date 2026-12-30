@@ -63,7 +63,7 @@ export const getRepoDirContent = (owner: string, repo: string, path: string = ''
 }
 
 /**
- * 获取指定文件最近一次 commit 的时间（用作图床管理页的上传时间）
+ * 获取指定文件最近一次 commit 的时间（用作文件管理页的上传时间）
  * @param userConfigInfo
  * @param path 文件在仓库内的完整路径
  * @returns 毫秒时间戳；无记录或请求失败时返回 null

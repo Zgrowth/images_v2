@@ -87,7 +87,7 @@ export async function relocateManagementMedia(repository: RepositoryIdentity, im
   const head = await uploadHeadResult(target)
   if (!head.ok)
     return head
-  const result = await commitPaths(target, [{ path, sha: image.sha }, { path: image.path, sha: null }], head, 'Move or rename media with PicX')
+  const result = await commitPaths(target, [{ path, sha: image.sha }, { path: image.path, sha: null }], head, 'Move or rename file via images_v2')
   if (!result.ok)
     return result
   const moved: UploadedImageModel = { ...image, dir: newDir, name, path, checked: false }
@@ -152,7 +152,7 @@ export async function changeManagementDirectory(repository: RepositoryIdentity, 
   const entries = blobs.flatMap<GitTreeEntry>(blob => destination
     ? [{ path: `${destination}${blob.path.slice(path.length)}`, mode: blob.mode, sha: blob.sha }, { path: blob.path, sha: null }]
     : [{ path: blob.path, sha: null }])
-  const result = await commitPaths(target, entries, head, destination ? 'Rename directory with PicX' : 'Delete directory with PicX')
+  const result = await commitPaths(target, entries, head, destination ? 'Rename directory via images_v2' : 'Delete directory via images_v2')
   if (!result.ok)
     return result
   const cacheFailed = updateCache(target, () => {

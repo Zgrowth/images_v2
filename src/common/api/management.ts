@@ -8,7 +8,7 @@ const prefix = (target: RepositoryIdentity) => `/repos/${encodeURIComponent(targ
 const encodePath = (path: string) => path.split('/').map(encodeURIComponent).join('/')
 
 export function deleteManagementFileResult(target: RepositoryIdentity, path: string, expectedSha: string) {
-  return requestResult({ url: `${prefix(target)}/contents/${encodePath(path)}`, method: 'DELETE', data: { message: 'Delete media with PicX', sha: expectedSha, branch: target.branch } }, (value): value is { commit: { sha: string } } => record(value) && sha(value.commit))
+  return requestResult({ url: `${prefix(target)}/contents/${encodePath(path)}`, method: 'DELETE', data: { message: 'Delete file via images_v2', sha: expectedSha, branch: target.branch } }, (value): value is { commit: { sha: string } } => record(value) && sha(value.commit))
 }
 
 export function managementEntryResult(target: RepositoryIdentity, path: string) {

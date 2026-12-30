@@ -26,7 +26,7 @@ const dirImageListModule: Module<DirImageListStateTypes, RootStateTypes> = {
   mutations: {},
 
   actions: {
-    // 图床管理 - 增加目录
+    // 文件管理 - 增加目录
     DIR_IMAGE_LIST_ADD_DIR({ state, dispatch }, dirPath: string) {
       if (dirPath === '/') {
         return
@@ -60,7 +60,7 @@ const dirImageListModule: Module<DirImageListStateTypes, RootStateTypes> = {
       dispatch('DIR_IMAGE_LIST_PERSIST')
     },
 
-    // 图床管理 - 删除目录
+    // 文件管理 - 删除目录
     DIR_IMAGE_LIST_REMOVE_DIR({ state, dispatch }, dirPath: string) {
       if (dirPath === '/') {
         return
@@ -96,7 +96,7 @@ const dirImageListModule: Module<DirImageListStateTypes, RootStateTypes> = {
       dispatch('DIR_IMAGE_LIST_PERSIST')
     },
 
-    // 图床管理 - 增加图片
+    // 文件管理 - 增加图片
     DIR_IMAGE_LIST_ADD_IMAGE({ state, dispatch }, item: UploadedImageModel) {
       const addImg = (
         dirObj: DirObject,
@@ -147,7 +147,7 @@ const dirImageListModule: Module<DirImageListStateTypes, RootStateTypes> = {
       dispatch('DIR_IMAGE_LIST_PERSIST')
     },
 
-    // 图床管理 - 删除图片（即删除指定目录里的指定图片）
+    // 文件管理 - 删除图片（即删除指定目录里的指定图片）
     DIR_IMAGE_LIST_REMOVE({ state, dispatch }, item: any) {
       // 删除
       const rm = (list: UploadedImageModel[], uuid: string) => {
@@ -221,7 +221,7 @@ const dirImageListModule: Module<DirImageListStateTypes, RootStateTypes> = {
       })
     },
 
-    // 图床管理 - 初始化指定目录（即删除指定目录的子目录列表和图片列表）
+    // 文件管理 - 初始化指定目录（即删除指定目录的子目录列表和图片列表）
     DIR_IMAGE_LIST_INIT_DIR({ state, dispatch }, dirPath: string) {
       let tempDirObj = state.dirObject
 
@@ -259,12 +259,12 @@ const dirImageListModule: Module<DirImageListStateTypes, RootStateTypes> = {
       dispatch('DIR_IMAGE_LIST_PERSIST')
     },
 
-    // 图床管理 - 持久化存储
+    // 文件管理 - 持久化存储
     DIR_IMAGE_LIST_PERSIST({ state }) {
       setLocal(LS_MANAGEMENT, state.dirObject)
     },
 
-    // 图床管理 - 退出登录
+    // 文件管理 - 退出登录
     DIR_IMAGE_LOGOUT({ state, dispatch }) {
       state.dirObject = createDirObject('/', '/')
       dispatch('DIR_IMAGE_LIST_PERSIST')

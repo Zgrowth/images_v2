@@ -116,7 +116,7 @@ defineExpose({ reset, remove, selectFiles })
   >
     <input :id="inputId" ref="input" type="file" :disabled="disabled" :accept="acceptTypes" :title="$t(videoEnabled ? 'upload_workspace.choose' : 'upload_workspace.choose_images')" multiple @change="onSelect">
     <template v-if="mode === 'workspace'">
-      <span class="upload-symbol"><PicxIcon name="image-up" :size="28" /></span>
+      <span class="upload-symbol"><PicxIcon name="upload" :size="28" /></span>
       <h2>{{ $t('upload_workspace.drop') }}</h2>
       <el-button type="primary" :disabled="disabled" @click="selectFiles">
         {{ $t('upload_workspace.choose') }}
@@ -127,7 +127,7 @@ defineExpose({ reset, remove, selectFiles })
     <template v-else>
       <label :for="inputId" class="preview-select" tabindex="0" :title="$t('upload_workspace.choose_images')" @keydown.enter.prevent="selectFiles" @keydown.space.prevent="selectFiles" />
       <div v-if="!curShowImg" class="upload-area-tips">
-        <PicxIcon name="image-up" :size="80" />
+        <PicxIcon name="upload" :size="80" />
         <div class="text">
           {{ $t('upload_page.upload_area_text') }}
         </div>

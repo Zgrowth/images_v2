@@ -8,7 +8,7 @@
         {{ image.dir === '/' ? '/' : `/${image.dir}` }}
       </el-descriptions-item>
       <el-descriptions-item :label="$t('management_page.workspace.fileType')">
-        {{ $t(`management_page.workspace.${image.type === 'video' ? 'video' : 'image'}`) }}
+        {{ $t(`management_page.workspace.${image.type}`) }}
       </el-descriptions-item>
       <el-descriptions-item :label="$t('management_page.workspace.fileSize')">
         {{ size ?? $t('management_page.workspace.unknownSize') }}
@@ -26,11 +26,12 @@
 /* eslint vue/block-order: ["error", { "order": ["template", "script", "style"] }] */
 import type { MediaPropertiesDialogEmits, MediaPropertiesDialogProps } from './media-properties-dialog.model'
 import { computed } from 'vue'
+import { formatFileBytes } from '@/utils/file-utils'
 
 const props = defineProps<MediaPropertiesDialogProps>()
 const emit = defineEmits<MediaPropertiesDialogEmits>()
 const size = computed(() => props.image && Number.isFinite(props.image.size) && props.image.size > 0
-  ? `${Number((props.image.size / 1024).toFixed(2))} KB`
+  ? formatFileBytes(props.image.size)
   : null)
 function close() {
   emit('update:image', null)

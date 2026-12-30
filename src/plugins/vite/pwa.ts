@@ -10,9 +10,15 @@ export default function configPWAPlugin() {
     registerType: 'autoUpdate',
     injectRegister: 'auto',
     manifest: {
-      name: 'images_v2',
-      short_name: 'images_v2',
+      name: 'PicX 私有文件存储',
+      short_name: 'PicX',
       description: '基于 GitHub 私有仓库的图片与文件存储，仅自己查看，不生成分享链接。',
+      lang: 'zh-CN',
+      theme_color: '#4975c6',
+      background_color: '#f4f7fa',
+      display: 'standalone',
+      scope: './',
+      start_url: './',
       icons: [
         {
           src: './logo.svg',

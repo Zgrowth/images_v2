@@ -1,5 +1,5 @@
 /**
- * 图床管理页排序模式枚举
+ * 文件管理页排序模式枚举
  */
 export enum ImageSortEnum {
   /** 默认排序（GitHub API 返回顺序） */

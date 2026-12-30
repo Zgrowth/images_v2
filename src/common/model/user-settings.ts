@@ -56,7 +56,7 @@ export interface UserSettingsModel {
     encoder: CompressEncoderEnum
   }
   management: {
-    /** 图床管理页排序模式 */
+    /** 文件管理页排序模式 */
     sort: ImageSortEnum
   }
   imageLinkType: {
