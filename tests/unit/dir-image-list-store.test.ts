@@ -18,7 +18,7 @@ const mkImg = (name: string, dir: string): UploadedImageModel => ({
   checked: false,
 })
 
-describe('图床管理目录操作（picx-store）', () => {
+describe('文件管理目录操作（picx-store）', () => {
   beforeEach(() => {
     localStorage.clear()
     store.dispatch('DIR_IMAGE_LOGOUT')

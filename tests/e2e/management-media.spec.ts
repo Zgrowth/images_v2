@@ -1,5 +1,4 @@
 import process from 'node:process'
-import { createCloudSettingsFixture } from '../fixtures/ui-redesign'
 import { expect, test } from './management-fixture'
 
 test('常驻选择、真实体积与尺寸、键盘预览和菜单', async ({ page, management }, info) => {
@@ -19,8 +18,8 @@ test('常驻选择、真实体积与尺寸、键盘预览和菜单', async ({ pa
   await expect(page.locator('.el-image-viewer__wrapper')).toBeVisible()
   await page.keyboard.press('Escape')
   await expect(preview).toBeFocused()
-  await card.getByRole('button', { name: '复制链接', exact: true }).click()
-  expect(await page.evaluate(() => document.documentElement.dataset.copied)).toContain('/coast.png')
+  await expect(card.getByRole('button', { name: '下载', exact: true })).toBeVisible()
+  await expect(card.getByRole('button', { name: '复制链接', exact: true })).toHaveCount(0)
   const more = card.getByRole('button', { name: '更多操作：coast.png', exact: true })
   await more.click()
   await expect(page.getByRole('menuitem', { name: '文件属性', exact: true })).toBeVisible()
@@ -38,7 +37,7 @@ test('常驻选择、真实体积与尺寸、键盘预览和菜单', async ({ pa
 
 test('加载失败可重试，未知元数据省略，完整名称可查看，MP4 不自动播放', async ({ page, management }) => {
   let broken = true
-  await page.route('**/broken.png', async (route) => {
+  await page.route('**/git/blobs/fixture-extra-1', async (route) => {
     if (broken)
       await route.fulfill({ status: 404, body: '' })
     else await route.fallback()
@@ -60,15 +59,4 @@ test('加载失败可重试，未知元数据省略，完整名称可查看，MP
   const video = page.getByRole('article', { name: 'clip.mp4', exact: true }).locator('video')
   await expect(video).not.toHaveAttribute('autoplay')
   expect(await video.evaluate((element: HTMLVideoElement) => element.paused)).toBe(true)
-  const invalidSettings = await page.evaluate(() => {
-    const settings = JSON.parse(localStorage.getItem('PICX_IH_SETTINGS') ?? '{}')
-    settings.imageLinkType.presetList[settings.imageLinkType.selected].rule = 'invalid-link'
-    localStorage.setItem('PICX_IH_SETTINGS', JSON.stringify(settings))
-    return settings
-  })
-  await page.route(url => url.origin === 'https://api.github.com' && url.pathname.endsWith('/contents/.settings'), route => route.fulfill({ json: createCloudSettingsFixture(invalidSettings) }))
-  await page.reload()
-  const unavailable = page.getByRole('article', { name: 'clip.mp4', exact: true })
-  await expect(unavailable).toContainText('链接不可用，请检查链接设置。')
-  await expect(unavailable.getByRole('button', { name: '复制链接', exact: true })).toBeDisabled()
 })

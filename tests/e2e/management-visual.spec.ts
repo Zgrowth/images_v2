@@ -4,7 +4,7 @@ import { expect, test } from './management-fixture'
 test('最终根目录仅文件夹画面，桌面和平板无溢出', async ({ page, management }, info) => {
   await page.setViewportSize({ width: 1440, height: 1080 })
   await management.open({ scenario: 'folders' })
-  await expect(page.getByText('当前目录暂无图片或视频', { exact: true })).toBeVisible()
+  await expect(page.getByText('当前目录暂无文件', { exact: true })).toBeVisible()
   if (info.project.name === 'desktop-chrome' && process.env.PICX_CAPTURE_TASK === 'T033')
     await page.screenshot({ path: 'docs/UI/evidence/p4/t033-folders-1440.png', fullPage: true })
   await page.setViewportSize({ width: 768, height: 1024 })

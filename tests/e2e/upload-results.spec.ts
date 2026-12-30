@@ -32,14 +32,14 @@ test('成功、复制、实际目录、管理和继续添加，只提交新项',
   await directory.getByLabel('新目录路径', { exact: true }).fill('later')
   await directory.getByRole('button', { name: '保存目录', exact: true }).click()
   await openNavigation(page)
-  await page.locator('#picx-primary-navigation').getByRole('link', { name: '图床管理', exact: true }).click()
+  await page.locator('#picx-primary-navigation').getByRole('link', { name: '文件管理', exact: true }).click()
   await expect(page).toHaveURL(/#\/management$/)
   expect(await page.evaluate(() => {
     const config = JSON.parse(localStorage.getItem('PICX_IH_CONFIG') ?? '{}')
     return { selected: config.selectedDir, view: config.viewDir }
   })).toEqual({ selected: 'later', view: '/' })
   await openNavigation(page)
-  await page.getByRole('link', { name: '上传图片', exact: true }).click()
+  await page.getByRole('link', { name: '上传文件', exact: true }).click()
   await expect(page.locator('.uploaded-item')).toHaveCount(1)
   await select(page, ['second.png'])
   await upload(page, 1)

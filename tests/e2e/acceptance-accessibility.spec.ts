@@ -68,7 +68,7 @@ test('T043 键盘完成连接、目录、上传、复制、管理和弹窗焦点
   await page.getByRole('button', { name: '复制全部链接', exact: true }).press('Enter')
   expect(await page.evaluate(() => document.documentElement.dataset.copied)).toContain('keyboard.png')
   await openNavigation(page)
-  await page.locator('#picx-primary-navigation').getByRole('link', { name: '图床管理', exact: true }).press('Enter')
+  await page.locator('#picx-primary-navigation').getByRole('link', { name: '文件管理', exact: true }).press('Enter')
   await expect(page.locator('.image-card')).toHaveCount(2)
   await page.getByRole('checkbox', { name: '选择 keyboard.png', exact: true }).focus()
   await page.keyboard.press('Space')

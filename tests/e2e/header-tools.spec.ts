@@ -3,9 +3,9 @@ import { expect, openNavigation, test } from './fixtures'
 test.use({ locale: 'zh-CN' })
 
 const languages = [
-  { value: 'zh-CN', trigger: '选择语言', option: '中文简体', theme: '主题', title: '上传图片', update: 'zh_CN' },
+  { value: 'zh-CN', trigger: '选择语言', option: '中文简体', theme: '主题', title: '上传文件', update: 'zh_CN' },
   { value: 'zh-TW', trigger: '選擇語言', option: '中文繁體', theme: '主題', title: '上傳圖片', update: 'zh_TW' },
-  { value: 'en', trigger: 'Choose language', option: 'English', theme: 'Theme', title: 'Upload Image', update: 'en_US' },
+  { value: 'en', trigger: 'Choose language', option: 'English', theme: 'Theme', title: 'Upload files', update: 'en_US' },
 ] as const
 
 for (const language of languages) {

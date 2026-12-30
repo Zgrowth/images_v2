@@ -76,7 +76,7 @@ test('重连返回白名单目标，配置导航消失', async ({ page, picx }, 
   await openNavigation(page)
   const navigation = page.locator('#picx-primary-navigation')
   await expect(navigation.getByRole('link', { name: '图床配置', exact: true })).toHaveCount(0)
-  await navigation.getByRole('link', { name: '上传图片', exact: true }).click()
+  await navigation.getByRole('link', { name: '上传文件', exact: true }).click()
   await expect(page.locator('.repository-context .repository-name')).toBeVisible()
   if (info.project.name === 'desktop-chrome') {
     await page.setViewportSize({ width: 1440, height: 1080 })

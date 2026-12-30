@@ -1,7 +1,7 @@
 import process from 'node:process'
 import { expect, test } from './management-fixture'
 
-test('全选与半选有明确范围，排序保留选择，筛选清空，复制和删除一致', async ({ page, management }, info) => {
+test('全选与半选有明确范围，排序保留选择，筛选清空，下载和删除一致', async ({ page, management }, info) => {
   await page.setViewportSize({ width: 1440, height: 1080 })
   const deleted: string[] = []
   await page.route('https://api.github.com/**', async (route) => {
@@ -17,7 +17,7 @@ test('全选与半选有明确范围，排序保留选择，筛选清空，复�
     document.documentElement.dataset.copied = text
   } } }))
   await management.open({ media: true })
-  const all = page.getByRole('checkbox', { name: '全选当前目录媒体（4 项）', exact: true })
+  const all = page.getByRole('checkbox', { name: '全选当前目录文件（4 项）', exact: true })
   await page.getByRole('checkbox', { name: '选择 coast.png', exact: true }).check()
   await expect(all).toBeChecked({ indeterminate: true })
   await expect(page.getByRole('status')).toContainText('已选 1 / 4 项')
@@ -35,18 +35,16 @@ test('全选与半选有明确范围，排序保留选择，筛选清空，复�
   }
   await page.getByRole('searchbox').fill('coast')
   await expect(page.getByRole('checkbox', { name: '选择 coast.png', exact: true })).not.toBeChecked()
-  await page.getByRole('checkbox', { name: '全选当前结果（1 项）', exact: true }).check()
-  await page.getByRole('button', { name: '复制所选链接', exact: true }).click()
-  const copied = await page.evaluate(() => document.documentElement.dataset.copied ?? '')
-  expect(copied.split('\n')).toHaveLength(1)
-  expect(copied).toContain('/coast.png')
-  await page.getByRole('button', { name: '删除所选媒体', exact: true }).click()
-  let dialog = page.getByRole('dialog', { name: '删除所选媒体', exact: true })
-  await expect(dialog).toContainText('所选的 1 个媒体文件')
+  await page.getByRole('checkbox', { name: '全选搜索结果文件（1 项）', exact: true }).check()
+  await expect(page.getByRole('button', { name: '下载所选文件', exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: '复制所选链接', exact: true })).toHaveCount(0)
+  await page.getByRole('button', { name: '删除所选文件', exact: true }).click()
+  let dialog = page.getByRole('dialog', { name: '删除所选文件', exact: true })
+  await expect(dialog).toContainText('所选的 1 个文件')
   await dialog.getByRole('button', { name: '取消', exact: true }).click()
   expect(deleted).toEqual([])
-  await page.getByRole('button', { name: '删除所选媒体', exact: true }).click()
-  dialog = page.getByRole('dialog', { name: '删除所选媒体', exact: true })
+  await page.getByRole('button', { name: '删除所选文件', exact: true }).click()
+  dialog = page.getByRole('dialog', { name: '删除所选文件', exact: true })
   await dialog.getByRole('button', { name: '确定', exact: true }).click()
   await expect(page.getByRole('article', { name: 'coast.png', exact: true })).toHaveCount(0)
   expect(deleted).toEqual(['coast.png'])

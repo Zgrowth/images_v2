@@ -18,9 +18,9 @@ async function pasteImage(page: Page) {
 async function navigate(page: Page, name: string) {
   await openNavigation(page)
   await page.getByRole('link', { name, exact: true }).click()
-  if (name === '图床设置')
+  if (name === '设置')
     await expect(page.locator('.settings-page-container')).toBeVisible()
-  else if (name === '上传图片')
+  else if (name === '上传文件')
     await expect(page.locator('.upload-page-container')).toBeVisible()
 }
 
@@ -82,10 +82,10 @@ test('多次进出清理快捷键和粘贴监听，登出后队列与监听不�
   await picx.open('/upload', { savedCredential: true, connectionScenario: 'ready', processingDisabled: true })
   await select(page, ['retained.png'])
   for (let index = 0; index < 3; index++) {
-    await navigate(page, '图床设置')
+    await navigate(page, '设置')
     await page.keyboard.press('ControlOrMeta+s')
     expect(await pasteImage(page)).toBe(false)
-    await navigate(page, '上传图片')
+    await navigate(page, '上传文件')
     await expect(page.locator('.uploaded-item')).toHaveCount(1)
   }
   await page.locator('.queue-heading').click()
@@ -97,7 +97,7 @@ test('多次进出清理快捷键和粘贴监听，登出后队列与监听不�
   await page.getByRole('menuitem', { name: '退出登录', exact: true }).click()
   await expect(page.getByLabel('登录密码', { exact: true })).toBeVisible()
   expect(await pasteImage(page)).toBe(false)
-  await navigate(page, '上传图片')
+  await navigate(page, '上传文件')
   await expect(page.locator('.uploaded-item')).toHaveCount(0)
   await page.keyboard.press('ControlOrMeta+s')
   expect(remote.calls.contents).toBe(1)
@@ -111,10 +111,10 @@ test('离开时取消等待中的请求，晚到已提交内容核验后恢复�
   remote.holdRef = true
   await page.getByRole('button', { name: /^上传\s*\(/ }).click()
   await expect.poll(() => remote.calls.ref).toBe(1)
-  await navigate(page, '图床设置')
+  await navigate(page, '设置')
   remote.releaseRef?.()
   await expect.poll(() => remote.files.size).toBe(2)
-  await navigate(page, '上传图片')
+  await navigate(page, '上传文件')
   await expect(page.locator('.upload-image-card-container.uploaded')).toHaveCount(0)
   await page.getByRole('button', { name: /^上传\s*\(/ }).click()
   await expect(page.locator('.upload-image-card-container.uploaded')).toHaveCount(2)

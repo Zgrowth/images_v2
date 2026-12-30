@@ -156,7 +156,7 @@ test('登录卡片桌面与 375px、长英文暗色及键盘可用', async ({ pa
   await page.getByRole('button', { name: 'Theme', exact: true }).click()
   await page.getByRole('menuitem', { name: 'Dark', exact: true }).click()
   await page.locator('.nav-content-container .menu-toggle').click()
-  await expect(page.getByRole('heading', { name: 'Connect GitHub. Start your image hosting.' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Connect GitHub. Manage your private images and files.' })).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   if (info.project.name === 'desktop-chrome')
     await page.screenshot({ path: 'docs/UI/evidence/p2/t014-login-375-en-dark.png', fullPage: true })

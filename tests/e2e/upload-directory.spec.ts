@@ -145,7 +145,7 @@ test('375px 英文暗色弹窗保留可访问的底部操作', async ({ page, pi
   await picx.open('/upload', { savedRepository: true, language: 'en', theme: 'dark' })
   await page.getByRole('button', { name: 'Change upload directory', exact: true }).click()
   const dialog = page.getByRole('dialog', { name: 'Configure upload directory', exact: true })
-  await dialog.getByText('Create New Directory', { exact: true }).click()
+  await dialog.getByText('New folder', { exact: true }).click()
   await dialog.getByLabel('New directory path', { exact: true }).fill('albums/long-directory-name')
   await expect(dialog.getByRole('button', { name: 'Save directory', exact: true })).toBeInViewport()
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)

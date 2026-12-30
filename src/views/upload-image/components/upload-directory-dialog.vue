@@ -308,6 +308,31 @@ onBeforeUnmount(endSession)
     .new-directory-input {
       font-size 16px
     }
+
+    .directory-modes {
+      overflow-x visible
+
+      .el-segmented {
+        min-width 0
+        width 100%
+        font-size 13px
+      }
+
+      .el-segmented__item {
+        padding 0 2px
+      }
+
+      .directory-mode-label {
+        gap 4px
+        overflow hidden
+        white-space nowrap
+        text-overflow ellipsis
+
+        .picx-icon {
+          display none
+        }
+      }
+    }
   }
 }
 </style>

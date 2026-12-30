@@ -44,7 +44,7 @@ test('选图后容器恢复原有高度并等高，提示样式一致且队列�
   expect(await snapshot()).toEqual(empty)
   expect(await page.locator('.upload-page-left').evaluate(element => element.getBoundingClientRect().height))
     .toBe(await intake.evaluate(element => element.getBoundingClientRect().height))
-  await expect(page.locator('.queue-heading')).toContainText('7 张')
+  await expect(page.locator('.queue-heading')).toContainText('7 个文件')
   await expect(page.locator('.upload-page-left')).toHaveCSS('width', '280px')
   await expect(page.locator('.upload-stage')).toHaveCSS('height', '704px')
   await expect(page.locator('.upload-stage')).toHaveCSS('gap', '16px')

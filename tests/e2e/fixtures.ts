@@ -174,6 +174,11 @@ export const test = base.extend<{ picx: PicxFixture }>({
         }
       }
 
+      if (method === 'GET' && url.origin === 'https://api.github.com' && url.pathname.includes('/git/blobs/')) {
+        await route.fulfill({ contentType: 'image/png', body: Buffer.from(fixturePngBase64, 'base64') })
+        return
+      }
+
       if (method === 'GET' && url.origin === 'https://images.example.test' && url.pathname.endsWith('.png')) {
         await route.fulfill({ contentType: 'image/png', body: Buffer.from(fixturePngBase64, 'base64') })
         return

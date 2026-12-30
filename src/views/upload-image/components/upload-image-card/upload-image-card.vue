@@ -46,7 +46,8 @@
   <el-dialog v-model="visible" draggable :title="$t('upload_workspace.details')" width="880px" class="upload-item-detail" append-to-body>
     <div class="upload-item-detail__preview">
       <video v-if="video" :src="visible ? src : undefined" controls preload="metadata" />
-      <img v-else :src="visible ? src : undefined" :alt="imgObj.filename.final">
+      <img v-else-if="image" :src="visible ? src : undefined" :alt="imgObj.filename.final">
+      <span v-else class="file-placeholder large"><PicxIcon name="file" :size="48" /><span>{{ extension }}</span></span>
     </div>
     <div class="upload-item-detail__info">
       <p class="upload-item-detail__name">

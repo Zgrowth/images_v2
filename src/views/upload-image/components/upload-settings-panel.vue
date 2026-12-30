@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import type { UserSettingsModel } from '@/common/model'
 import type { RepositoryIdentity } from '@/common/model/github-connection'
+import { computed } from 'vue'
 import SettingsSyncFeedback from '@/components/settings-sync-feedback.vue'
+import { formatFileBytes } from '@/utils/file-utils'
 
-defineProps<{
+const props = defineProps<{
   settings: UserSettingsModel
   target: RepositoryIdentity | null
   directory: string
@@ -22,6 +24,7 @@ defineEmits<{
   reset: []
   upload: []
 }>()
+const pendingSize = computed(() => formatFileBytes(props.pendingBytes))
 </script>
 
 <template>
@@ -29,6 +32,12 @@ defineEmits<{
     <h2>{{ $t('upload_workspace.settings') }}</h2>
     <p class="private-note">
       {{ $t('upload_workspace.private_note') }}
+    </p>
+    <p v-if="pendingCount" class="queue-summary" role="status">
+      {{ $t('upload_workspace.pending_summary', { count: pendingCount, size: pendingSize }) }}
+    </p>
+    <p v-else-if="uploadedCount" class="queue-summary" role="status">
+      {{ $t('upload_workspace.uploaded_summary', { count: uploadedCount }) }}
     </p>
     <div class="workspace-actions">
       <el-button type="warning" plain :disabled="busy || !hasItems" @click="$emit('reset')">
@@ -59,6 +68,13 @@ defineEmits<{
     margin 0 0 12px
     font-size 20px
     line-height 1.5
+  }
+
+  .queue-summary {
+    margin 12px 0 0
+    color var(--picx-color-text)
+    font-weight 500
+    line-height 1.6
   }
 
   .private-note, .processing-note {

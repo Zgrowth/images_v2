@@ -70,26 +70,8 @@ test('刷新显示按钮旋转和内容 loading，失败后恢复', async ({ pag
   await expect(page.locator('.management-content > .el-loading-mask')).toBeHidden()
 })
 
-for (const batch of [false, true]) {
-  test(`复制链接显示 loading 并恢复（批量：${batch}）`, async ({ page, management }) => {
-    await management.open()
-    await expect(page.locator('.management-content > .el-loading-mask')).toBeHidden()
-    await page.evaluate(() => {
-      const state = window as Window & { finishCopy?: () => void }
-      Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: () => new Promise<void>((resolve) => {
-        state.finishCopy = resolve
-      }) } })
-    })
-    const media = page.locator('.image-card').filter({ has: page.locator('.media-filename', { hasText: 'coast.png' }) })
-    if (batch)
-      await media.locator('input[type="checkbox"]').check()
-    const copy = batch ? page.locator('.selector-wrapper .el-button').filter({ hasText: '复制所选链接' }) : media.locator('.copy-link')
-    await copy.click()
-    await expect(copy).toHaveClass(/is-loading/)
-    await expect(media.locator(':scope > .el-loading-mask')).toBeVisible()
-    await page.evaluate(() => (window as Window & { finishCopy?: () => void }).finishCopy?.())
-    await expect(copy).not.toHaveClass(/is-loading/)
-    await expect(copy).toBeEnabled()
-    await expect(media.locator(':scope > .el-loading-mask')).toBeHidden()
-  })
-}
+test('私有存储不提供复制链接入口', async ({ page, management }) => {
+  await management.open()
+  await expect(page.getByRole('button', { name: '复制链接', exact: true })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: '复制所选链接', exact: true })).toHaveCount(0)
+})
